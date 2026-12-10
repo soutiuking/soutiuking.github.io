@@ -10,17 +10,20 @@
 const githubConfig = {
   owner: 'soutiuking',
   featuredRepos: [
-    'HX711-load-cell-amplifier-module',
-    'tof200c-st-api',
-    'tof200c-self',
+    'fpga-s-hdmi-output',
+    'Intelligent-Cockpit-Solution-for-Advanced-Driver-Assistance',
+    'Door-lock-upgrade',
+    'esp32-camera-firmware',
     'Wireless-debugging-tool',
-    'Remote-controlled-wheelbarrow-cart'
+    'Aotu-pid',
+    'Remote-controlled-wheelbarrow-cart',
+    'HX711-load-cell-amplifier-module'
   ],
-  maxRepos: 5
+  maxRepos: 8
 };
 ```
 
-当前绑定的 GitHub 用户名是 `soutiuking`，主页会优先展示 `featuredRepos` 中列出的 5 个仓库。
+当前绑定的 GitHub 用户名是 `soutiuking`，主页会优先展示 `featuredRepos` 中列出的 8 个仓库。展示顺序与数组顺序一致；带 `award` 字段的项目会单独排在上方「获奖作品」大卡片区，其余项目进入下方的三列网格。项目的中文名称、描述、技术标签和竞赛奖项在 `projectDisplay` 中维护，按仓库名小写匹配。
 
 如果保持空数组，页面会自动展示该账号下最近更新的公开非 fork 仓库。
 

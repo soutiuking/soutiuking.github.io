@@ -324,6 +324,33 @@
     gap:1.5rem;
   }
 
+  .projects-featured-block{margin-bottom:1.75rem}
+  .projects-featured-caption{
+    display:flex;align-items:center;gap:0.9rem;
+    margin-bottom:1rem;
+    font-family:var(--mono);
+    font-size:0.65rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--copper-dim);
+  }
+  .projects-featured-caption::after{
+    content:'';flex:1;height:1px;
+    background:linear-gradient(90deg,var(--text-ghost),transparent);
+  }
+  .projects-featured{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1.5rem;
+  }
+  .projects-featured .project-card{
+    padding:2.75rem 2.5rem;
+    border-color:rgba(200,149,108,0.22);
+    background:linear-gradient(160deg,var(--surface-raised),var(--surface) 70%);
+  }
+  .projects-featured .project-card h3{font-size:1.55rem;margin-bottom:0.85rem}
+  .projects-featured .project-card p{font-size:0.95rem;max-width:52ch}
+
   .project-card{
     background:var(--surface);
     border:1px solid var(--text-ghost);
@@ -392,6 +419,18 @@
     background:var(--solder-dim);
     box-shadow:0 0 6px rgba(163,196,163,0.3);
     animation:pulse 2s ease infinite;
+  }
+
+  .project-award{
+    margin-left:auto;
+    font-family:var(--mono);
+    font-size:0.6rem;
+    color:var(--gold);
+    border:1px solid rgba(212,180,131,0.35);
+    padding:0.1rem 0.5rem;
+    letter-spacing:0.05em;
+    white-space:nowrap;
+    text-transform:none;
   }
 
   .project-card h3{
@@ -861,6 +900,7 @@
     .about-section{grid-template-columns:1fr;gap:2rem}
     .stats-bar{grid-template-columns:repeat(2,1fr)}
     .services-grid{grid-template-columns:1fr}
+    .projects-featured{grid-template-columns:1fr}
   }
   @media(max-width:600px){
     .process-grid{grid-template-columns:1fr}
@@ -929,11 +969,11 @@
 <div class="container">
   <div class="stats-bar">
     <div class="stat-item">
-      <div class="stat-value" data-gh-stat="repos">9+</div>
+      <div class="stat-value" data-gh-stat="repos">12</div>
       <div class="stat-label">开源项目</div>
     </div>
     <div class="stat-item">
-      <div class="stat-value">1</div>
+      <div class="stat-value">2</div>
       <div class="stat-label">国家级奖项</div>
     </div>
     <div class="stat-item">
@@ -956,8 +996,11 @@
     <h2>开源项目</h2>
     <p>从竞赛实战中沉淀，整理为可复现、可修改、可继续发展的开源工程。</p>
   </div>
-  <div class="projects-grid" id="github-projects">
+  <div class="projects-featured-block" id="projects-featured-block">
+    <div class="projects-featured-caption">获奖作品 · Awarded Works</div>
+    <div class="projects-featured" id="github-projects-featured"></div>
   </div>
+  <div class="projects-grid" id="github-projects"></div>
 </div>
 
 <!-- ── SERVICES ── -->
@@ -1200,45 +1243,61 @@
   const githubConfig = {
     owner: 'soutiuking',
     featuredRepos: [
+      'fpga-s-hdmi-output',
+      'Intelligent-Cockpit-Solution-for-Advanced-Driver-Assistance',
+      'Door-lock-upgrade',
+      'esp32-camera-firmware',
       'Wireless-debugging-tool',
       'Aotu-pid',
-      'Door-lock-upgrade',
       'Remote-controlled-wheelbarrow-cart',
-      'HX711-load-cell-amplifier-module',
-      'tof200c-st-api'
+      'HX711-load-cell-amplifier-module'
     ],
-    maxRepos: 6
+    maxRepos: 8
   };
 
-  // 中文展示名与精选描述（覆盖 GitHub 上的英文仓库名/原始描述）
+  // 中文展示名、精选描述与技术标签（覆盖 GitHub 上的英文仓库名/原始描述）
   const projectDisplay = {
+    'intelligent-cockpit-solution-for-advanced-driver-assistance': {
+      title: '智能驾驶力反馈方向盘原型',
+      description: 'ESP32-S3 力反馈方向盘、阿克曼小车、ESP32-CAM 视频与 Android / Windows 客户端协同，完整实现人驾 / 智驾控制权接管、急停与行车日志回放。',
+      tags: ['ESP32-S3', 'ESP-NOW', 'Kotlin', '力反馈'],
+      award: '嵌赛全国三等奖'
+    },
+    'esp32-camera-firmware': {
+      title: 'ESP32-S3 相机固件',
+      description: '新版、旧版相机板分代独立固件，附 SD 卡相册管理、电脑端模拟器与串口烧录工具。实板 480×320 取景约 11.5 FPS，原理图一并开源。',
+      tags: ['ESP32-S3', 'OV2640 / OV5640', 'ESP-IDF', '相机']
+    },
+    'fpga-s-hdmi-output': {
+      title: 'FPGA 音视频播放器',
+      description: '安路 EG4S20 板卡上的 TF 卡播放器：自定义裸卡文件系统、FPGA 内 JPEG 解码与 PCM 音频，640×480@25fps 输出到 HDMI，支持字幕与音频波形。',
+      tags: ['FPGA', 'Verilog', 'HDMI', 'JPEG'],
+      award: '嵌赛全国二等奖'
+    },
     'wireless-debugging-tool': {
       title: '无线串口调试工具',
-      description: 'ESP-01S 接入目标板 TTL 串口，手机/电脑连热点即可在浏览器里收发数据、调参、导出日志——调试不再必须抱着电脑跑。'
+      description: 'ESP-01S 接入目标板 TTL 串口，手机/电脑连热点即可在浏览器里收发数据、调参、导出日志——调试不再必须抱着电脑跑。',
+      tags: ['ESP-01S', 'ESP8266', '串口', 'Wi-Fi']
     },
     'aotu-pid': {
       title: '双机远程 PID 调参系统',
-      description: '双 MCU 协作的 PID 控制器，支持远程修改参数并观察响应曲线，适合电机、平衡车、温控等需要反复整定的场景。'
-    },
-    'door-lock-upgrade': {
-      title: '智能门锁方案升级',
-      description: '围绕门锁场景的嵌入式升级项目，涉及多模块协同与实用化改造。'
+      description: '双 MCU 协作的 PID 控制器，支持远程修改参数并观察响应曲线，适合电机、平衡车、温控等需要反复整定的场景。',
+      tags: ['PID', '双机通信', '远程调试', 'C']
     },
     'remote-controlled-wheelbarrow-cart': {
       title: '麦克纳姆轮全向遥控小车',
-      description: '基于麦克纳姆轮的全向移动平台，验证底盘运动学与多路电机协同控制。'
+      description: '基于麦克纳姆轮的全向移动平台，验证底盘运动学与多路电机协同控制。',
+      tags: ['麦克纳姆轮', '全向底盘', '电机控制', 'C']
     },
     'hx711-load-cell-amplifier-module': {
       title: 'HX711 称重模块驱动',
-      description: 'HX711 称重传感器放大器的驱动与使用示例，可直接复现到电子秤、力反馈等项目。'
+      description: 'HX711 称重传感器放大器的驱动与使用示例，可直接复现到电子秤、力反馈等项目。',
+      tags: ['HX711', '称重', 'ADC', 'C']
     },
-    'tof200c-st-api': {
-      title: 'TOF200C 测距驱动（官方 API 版）',
-      description: '基于 ST 官方 API 的 TOF200C 激光测距驱动封装，开箱可用的距离测量示例。'
-    },
-    'tof200c-self': {
-      title: 'TOF200C 测距驱动（自研版）',
-      description: '不依赖官方库、自行实现协议解析的 TOF200C 驱动，便于移植到资源受限平台。'
+    'door-lock-upgrade': {
+      title: '敲门唤醒低功耗智能门锁',
+      description: 'STM8L051 常供电待机、HALT 休眠，10 秒内三次敲门才唤醒 Wi-Fi 与舵机供电，60 秒后自动断电；ESP-01S 提供网页密码开锁，是一次围绕低功耗的门锁改造。',
+      tags: ['STM8L', 'ESP-01S', '低功耗', '门锁']
     }
   };
 
@@ -1312,7 +1371,7 @@
     const key = String(repo.name || '').toLowerCase();
     const display = projectDisplay[key] || {};
     const title = display.title || repo.name;
-    const tags = [repo.language, ...(repo.topics || [])]
+    const tags = (display.tags || [repo.language, ...(repo.topics || [])])
       .filter(Boolean)
       .slice(0, 4);
     const tagMarkup = (tags.length ? tags : ['Open Source'])
@@ -1321,6 +1380,9 @@
     const description = display.description
       || repo.description
       || '开源项目持续整理中，欢迎查看源码、文档与最新进展。';
+    const award = display.award
+      ? `<span class="project-award">${escapeHtml(display.award)}</span>`
+      : '';
     const meta = repo.isFallback
       ? '<span>打开 GitHub 仓库 →</span>'
       : `
@@ -1330,7 +1392,7 @@
 
     return `
       <a class="project-card" href="${escapeHtml(repo.html_url)}" target="_blank" rel="noreferrer">
-        <div class="project-type">${escapeHtml(repo.language || 'Repository')}</div>
+        <div class="project-type">${escapeHtml(repo.language || 'Repository')}${award}</div>
         <h3>${escapeHtml(title)}</h3>
         <p>${escapeHtml(description)}</p>
         <div class="project-tags">${tagMarkup}</div>
@@ -1365,20 +1427,35 @@
     });
   };
 
+  const renderRepoCards = repos => {
+    const isAwarded = repo => {
+      const display = projectDisplay[String(repo.name || '').toLowerCase()];
+      return Boolean(display && display.award);
+    };
+    const awardedRepos = repos.filter(isAwarded).slice(0, 2);
+    const otherRepos = repos.filter(repo => !awardedRepos.includes(repo));
+
+    const featuredBlock = document.getElementById('projects-featured-block');
+    const featuredGrid = document.getElementById('github-projects-featured');
+    const grid = document.getElementById('github-projects');
+
+    featuredGrid.innerHTML = awardedRepos.map(buildProjectCard).join('');
+    grid.innerHTML = otherRepos.map(buildProjectCard).join('');
+    featuredBlock.style.display = awardedRepos.length ? '' : 'none';
+    observeRevealElements(featuredGrid);
+    observeRevealElements(grid);
+  };
+
   const loadGithubRepositories = async () => {
     if (!isGithubConfigured) return;
 
-    const grid = document.getElementById('github-projects');
-    const configuredRepos = getConfiguredRepos();
-    grid.innerHTML = configuredRepos.map(buildProjectCard).join('');
-    observeRevealElements(grid);
+    renderRepoCards(getConfiguredRepos());
 
     try {
       const repos = await fetchPublicRepos(githubConfig.owner);
       const visibleRepos = getVisibleRepos(repos);
       if (visibleRepos.length) {
-        grid.innerHTML = visibleRepos.map(buildProjectCard).join('');
-        observeRevealElements(grid);
+        renderRepoCards(visibleRepos);
       }
       updateGithubStats(repos);
     } catch (error) {
